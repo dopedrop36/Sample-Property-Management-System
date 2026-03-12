@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelPrime | Private Management System</title>
+    <meta name="description" content="A premium management system for modern hotels and boutique stays.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div id="app-container" class="hidden">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <div class="logo">
+                    <i data-lucide="building" id="logo-editable"></i>
+                    <span id="property-name-editable">HotelPrime</span>
+                </div>
+                <nav class="top-bar-nav">
+                    <a href="#" class="nav-item active" data-view="dashboard"><i data-lucide="layout-dashboard"></i>
+                        Dashboard</a>
+                    <a href="#" class="nav-item" data-view="calendar"><i data-lucide="calendar"></i> Calendar</a>
+                    <a href="#" class="nav-item" data-view="reservations"><i data-lucide="list"></i> Reservations</a>
+                    <a href="#" class="nav-item" data-view="guests"><i data-lucide="users"></i> Guests</a>
+                    <a href="#" class="nav-item" data-view="rooms-rates">Rooms/Rates</a>
+                    <a href="#" class="nav-item" data-view="fb-menu"><i data-lucide="coffee"></i> Amenities</a>
+                    <a href="#" class="nav-item" data-view="reports"><i data-lucide="bar-chart-2"></i> Reports</a>
+                    <a href="#" class="nav-item" data-view="billing"><i data-lucide="receipt"></i> Billing</a>
+                    <a href="#" class="nav-item" data-view="settings"><i data-lucide="settings"></i> Settings</a>
+                    <!-- Compacted nav items for top bar -->
+                </nav>
+            </div>
+            <div class="top-bar-right">
+                <div class="utility-actions">
+                    <button class="icon-btn"><i data-lucide="help-circle"></i></button>
+                    <button class="icon-btn"><i data-lucide="bell"></i></button>
+                    <button class="icon-btn" id="top-logout-btn" title="Log Out"><i data-lucide="log-out"></i></button>
+                    <button class="user-avatar-btn" id="user-profile-trigger">
+                        <i data-lucide="user"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="view-container" class="content-area">
+            <!-- View content will be injected here -->
+        </main>
+    </div>
+
+    <!-- Full Screen Auth Page -->
+    <div id="auth-page" class="hidden">
+        <div class="auth-container">
+            <div class="auth-branding" style="background-image: url('login_bg.png')">
+                <div class="branding-content">
+                    <h1 id="auth-property-name">HotelPrime</h1>
+                    <p>Experience the next generation of property management. Streamlined, intuitive, and built for
+                        growth.</p>
+                </div>
+            </div>
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <div id="login-section" class="auth-section">
+                    <div class="auth-header">
+                        <h2>Welcome Back</h2>
+                        <p>Please enter your details to access your dashboard.</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="user"></i>
+                                <input type="text" id="login-username" required placeholder="Enter your username">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="login-password" required placeholder="Enter your password">
+                            </div>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" id="forgot-password-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Sign In</button>
+                        <div class="auth-footer">
+                            Don't have an account? <a href="#" id="show-signup-link">Sign Up</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sign Up Form -->
+                <div id="signup-section" class="auth-section hidden">
+                    <div class="auth-header">
+                        <button class="back-link-btn" id="signup-back-to-login"><i data-lucide="arrow-left"></i> Back to
+                            Login</button>
+                        <h2>Get Started</h2>
+                        <p>Create your professional account in seconds.</p>
+                    </div>
+                    <form id="signup-form">
+                        <div class="form-group">
+                            <label>Property Name</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="building"></i>
+                                <input type="text" required placeholder="e.g. Grand Plaza Hotel">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="user"></i>
+                                <input type="text" id="signup-username" required placeholder="Choose a username">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-with-icon">
+                                <i data-lucide="lock"></i>
+                                <input type="password" id="signup-password" required placeholder="Choose a password">
+                            </div>
+                        </div>
+                        <button type="submit" class="primary-btn full-width">Register Now</button>
+                    </form>
+                </div>
+
+                <!-- Forgot Password Section -->
+                <div id="forgot-section" class="auth-section hidden">
+                    <div class="auth-header">
+                        <button class="back-link-btn" id="forgot-back-to-login"><i data-lucide="arrow-left"></i> Back to
+                            Login</button>
+                        <h2>Reset Password</h2>
+                        <p>Please contact the system administrator to reset your password access.</p>
+                    </div>
+                    <div class="admin-note">
+                        <i data-lucide="info"></i>
+                        <p>Systems are currently managed by the master admin account.</p>
+                        <p class="admin-detail">Admin ID: <strong>admin</strong></p>
+                    </div>
+                    <button class="secondary-btn full-width" id="close-forgot">Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals (Overlay for profile/actions only) -->
+    <div id="modal-overlay" class="hidden"></div>
+
+    <!-- Profile Modal (Remains as a modal) -->
+    <div id="profile-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2>User Profile</h2>
+            <button id="close-profile" class="close-btn" onclick="App.closeModals()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="profile-info">
+                <div class="avatar-large"><i data-lucide="user"></i></div>
+                <div class="profile-details">
+                    <label>Username</label>
+                    <input type="text" id="profile-username" readonly>
+                </div>
+            </div>
+            <div class="form-group" style="margin-top: 1.5rem;">
+                <label>Select Theme</label>
+                <div class="theme-grid">
+                    <div class="theme-option" onclick="App.setTheme('dark')" data-theme="dark">
+                        <div class="theme-swatch dark"></div>
+                        <span>Dark</span>
+                    </div>
+                    <div class="theme-option" onclick="App.setTheme('gray')" data-theme="gray">
+                        <div class="theme-swatch gray"></div>
+                        <span>Gray</span>
+                    </div>
+                    <div class="theme-option" onclick="App.setTheme('colorful')" data-theme="colorful">
+                        <div class="theme-swatch colorful"></div>
+                        <span>Colorful</span>
+                    </div>
+                    <div class="theme-option" onclick="App.setTheme('white')" data-theme="white">
+                        <div class="theme-swatch white"></div>
+                        <span>White</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-profile" class="primary-btn">Save Changes</button>
+                <button id="logout-btn" class="secondary-btn danger">Logout</button>
+            </div>
+            <div class="danger-zone">
+                <p>Once you delete your account, there is no going back.</p>
+                <button id="delete-user-btn" class="text-danger-btn">Delete Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Room Type Modal (Restored) -->
+    <div id="add-rt-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2>Add Room Type</h2>
+            <button class="close-btn" onclick="App.closeAddRoomTypeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Room Type Name</label>
+                <input type="text" id="new-rt-name" placeholder="e.g. Deluxe Suite" class="full-width-input">
+            </div>
+            <div class="form-group">
+                <label>Type ID (short, no spaces)</label>
+                <input type="text" id="new-rt-id" placeholder="e.g. deluxe" class="full-width-input">
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" style="flex: 1;" onclick="App.closeAddRoomTypeModal()">Cancel</button>
+                <button class="primary-btn" style="flex: 2;" onclick="App.addRoomType()">Create Room Type</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Reservation Modal -->
+    <div id="reservation-modal" class="modal modal-lg hidden">
+        <div class="modal-header">
+            <h2><i data-lucide="plus-circle"></i> New Reservation</h2>
+            <button class="close-btn" onclick="App.closeReservationModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-grid">
+                <!-- Column 1: Stay Details -->
+                <div class="res-column">
+                    <div class="form-group" style="margin-bottom: 1rem;">
+                        <label>Name of Guest</label>
+                        <input type="text" id="res-guest-name" placeholder="Full Name" class="full-width-input">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Room Type</label>
+                            <select id="res-room-type" class="full-width-input"
+                                onchange="App.handleResRoomTypeChange()">
+                                <option value="">Select Type</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Room</label>
+                            <select id="res-room" class="full-width-input">
+                                <option value="">Select Room</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" id="res-checkin" class="full-width-input"
+                                onchange="App.calculateResTotal()">
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" id="res-checkout" class="full-width-input"
+                                onchange="App.calculateResTotal()">
+                        </div>
+                    </div>
+                    <div class="res-preview-banner">
+                        <span id="res-nights-count">0 nights, 0 days</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="res-status" class="full-width-input">
+                            <option value="reserved">Reserved</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="occupied">Occupied</option>
+                            <option value="paid">Paid</option>
+                            <option value="checked-out">Checked-out</option>
+                            <option value="closure">Room Closure</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Column 2: Billing & Additional Charges -->
+                <div class="res-column">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Rate / Night (₱)</label>
+                            <input type="number" id="res-rate" class="full-width-input"
+                                oninput="App.calculateResTotal()">
+                        </div>
+                        <div class="form-group">
+                            <label>Extra Bed (₱/n)</label>
+                            <input type="number" id="res-extra-bed" value="0" class="full-width-input"
+                                oninput="App.calculateResTotal()">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-top: 1rem;">
+                        <label>Food & Drinks (Optional)</label>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                            <input type="text" id="res-food-item" placeholder="e.g. Breakfast" class="full-width-input"
+                                style="flex: 2;">
+                            <input type="number" id="res-food-price" value="0" class="full-width-input" style="flex: 1;"
+                                oninput="App.calculateResTotal()">
+                        </div>
+                    </div>
+                    <div class="total-bill-box" style="margin-top: 2rem;">
+                        <span>Total Bill</span>
+                        <strong id="res-total-bill">₱0</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="secondary-btn" style="flex: 1;" onclick="App.closeReservationModal()">Cancel</button>
+            <button class="primary-btn" style="flex: 2;" onclick="App.saveReservation()">Save Reservation</button>
+        </div>
+    </div>
+
+    <!-- Reservation Summary Modal -->
+    <div id="summary-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2><i data-lucide="check-circle" style="color: #16a34a;"></i> Reservation Summary</h2>
+            <button class="close-btn" onclick="App.closeSummaryModal()">&times;</button>
+        </div>
+        <div id="summary-content" class="modal-body">
+            <!-- Summary data injected here -->
+        </div>
+        <div class="modal-footer">
+            <button class="primary-btn full-width" onclick="App.closeSummaryModal()">Understood</button>
+        </div>
+    </div>
+
+    <!-- Reservation Detail Modal (for calendar clicks) -->
+    <div id="res-detail-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2><i data-lucide="info"></i> Booking Details</h2>
+            <button class="close-btn" onclick="App.closeResDetailModal()">&times;</button>
+        </div>
+        <div id="res-detail-content" class="modal-body">
+            <!-- Data injected via app.js -->
+        </div>
+        <div class="modal-footer">
+            <button class="primary-btn full-width" onclick="App.closeResDetailModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Food & Beverages Item Modal -->
+    <div id="fb-item-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2 id="fb-modal-title">Add Menu Item</h2>
+            <button class="close-btn" onclick="App.closeFBItemModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="fb-item-id" value="">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" id="fb-item-name" placeholder="e.g. Club Sandwich" class="full-width-input">
+            </div>
+            <div class="form-group">
+                <label style="margin-top: 1rem; display: block;">Category</label>
+                <select id="fb-item-category" class="full-width-input">
+                    <option value="Food & Beverages">Food & Beverages</option>
+                    <option value="Services">Services</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label style="margin-top: 1rem; display: block;">Price (₱)</label>
+                <input type="number" id="fb-item-price" placeholder="0" class="full-width-input">
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" style="flex: 1;" onclick="App.closeFBItemModal()">Cancel</button>
+                <button class="primary-btn" style="flex: 2;" onclick="App.saveFBItem()">Save Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expense Modal -->
+    <div id="expense-modal" class="modal hidden">
+        <div class="modal-header">
+            <h2 id="expense-modal-title">Add Expense</h2>
+            <button class="close-btn" onclick="App.closeExpenseModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="expense-id">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" id="expense-name" placeholder="e.g. Toiletries" class="full-width-input">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text" id="expense-desc" placeholder="Details..." class="full-width-input">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="expense-qty" value="1" class="full-width-input">
+                </div>
+                <div class="form-group">
+                    <label>Total Price (₱)</label>
+                    <input type="number" id="expense-total" placeholder="0" class="full-width-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" style="flex: 1;" onclick="App.closeExpenseModal()">Cancel</button>
+                <button class="primary-btn" style="flex: 2;" onclick="App.saveExpense()">Save Expense</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Daily Report Modal -->
+    <div id="daily-report-modal" class="modal modal-lg hidden">
+        <div class="modal-header">
+            <h2>Daily Performance Report</h2>
+            <div class="modal-actions">
+                <button class="icon-btn" onclick="window.print()"><i data-lucide="printer"></i></button>
+                <button class="close-btn" onclick="App.closeDailyReportModal()">&times;</button>
+            </div>
+        </div>
+        <div id="daily-report-content" class="modal-body">
+            <!-- Content injected via app.js -->
+        </div>
+        <div class="modal-footer">
+            <button class="primary-btn full-width" onclick="App.closeDailyReportModal()">Close Report</button>
+        </div>
+    </div>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
